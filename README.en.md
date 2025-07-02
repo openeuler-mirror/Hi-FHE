@@ -99,4 +99,6 @@ The BGV scheme$^{[3]}$ achieves multi-level homomorphic multiplication without b
 
 ### Developers
 
+Joint development by Huazhong University of Science and Technology's HustCryptoLab (HUST Cryptography and Intelligent Security Laboratory) and Huawei Computing Product Line's Security Technology Lab. Detailed contributor list:
+
 HustCryptoLab：Peng Xu (Instructor), Zhaojun Lu (Instructor), Wei Wang (Instructor), Yifan Yang, Jian Wu, Huikang Peng, Yanzhe Shen, Xingyu Guo, Qidong Chen, Zhiwei Yao
