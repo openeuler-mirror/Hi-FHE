@@ -20,7 +20,7 @@ BGV方案$^{[3]}$通过模交换与密钥交换技术实现了无需Bootstrappin
 
 
 
-#### 技术细节：
+#### 技术细节
 
 * 密钥切换：密钥切换是CKKS方案中的一个核心操作，在密文-密文乘法、密文旋转、自举以及基于全同态加密的计算任务中占据70%以上的时间，本项目CKKS采用最新的第三代密钥切换算法$^{[4]}$来提升密文乘法等操作的运行效率。
 
@@ -99,5 +99,7 @@ BGV方案$^{[3]}$通过模交换与密钥交换技术实现了无需Bootstrappin
 
 [8] [Homomorphic polynomial evaluation using Galois structure and applications to BFV bootstrapping](https://eprint.iacr.org/2023/1304)
 
+### 开发者
 
+华中科技大学密码与智能安全实验室（HustCryptoLab）：徐鹏（指导老师），鲁赵骏（指导老师），王蔚（指导老师），杨一帆，吴健，彭惠康，申延哲，郭星宇，陈启东，要智伟
 

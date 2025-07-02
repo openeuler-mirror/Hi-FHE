@@ -18,7 +18,7 @@ The BFV scheme is a homomorphic encryption scheme based on ideal lattices $^{[2]
 
 The BGV scheme$^{[3]}$ achieves multi-level homomorphic multiplication without bootstrapping through modulus switching and key switching techniques. Building upon the dimension-modulus reduction technique proposed in BV11, the BGV scheme introduces a modulus switching mechanism to dynamically control ciphertext noise growth, while incorporating key switching to enhance system scalability.
 
-#### **Technical Details:**
+#### **Technical Details**
 
 * Key-Switching: Key-switching is a core operation in the CKKS scheme, accounting for over 70% of the computational time in ciphertext-ciphertext multiplication, ciphertext rotation, bootstrapping, and other fully homomorphic encryption-based computation tasks. In this project, the CKKS implementation adopts the latest third-generation key switching algorithm$^{[4]}$ to significantly improve the operational efficiency of ciphertext multiplication and related operations.
 * CKKS Bootstrapping: The CKKS scheme aims to increase the ciphertext modulus by performing four key operations on the ciphertext: ModRaise, CoeffToSlot $^{[5]}$, EvalMod$^{[6]}$ and SlotToCoeff. These steps refresh the noise while preserving the homomorphic properties of the ciphertext.
@@ -97,3 +97,6 @@ The BGV scheme$^{[3]}$ achieves multi-level homomorphic multiplication without b
 
 
 
+### Developers
+
+HustCryptoLab：Peng Xu (Instructor), Zhaojun Lu (Instructor), Wei Wang (Instructor), Yifan Yang, Jian Wu, Huikang Peng, Yanzhe Shen, Xingyu Guo, Qidong Chen, Zhiwei Yao
