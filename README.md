@@ -30,7 +30,7 @@ BGV（Brakerski-Gentry-Vaikuntanathan）方案是另一种重要的 leveled 全�
 
 ### 依赖安装
 
-支持平台：
+支持平台：鲲鹏920系列CPU，包括7260、5250、5220、3210等
 
 1. NTL (Number Theory Library)
    依赖：
@@ -104,13 +104,13 @@ BGV（Brakerski-Gentry-Vaikuntanathan）方案是另一种重要的 leveled 全�
 
 我们欢迎所有贡献，包括但不限于：
 
-    * 引入新的计算优化方法；
+* 引入新的计算优化方法；
 
-    * 扩展使用新的处理器指令；
+* 扩展使用新的处理器指令；
 
-    * 贡献新的FHE算法；
+* 贡献新的FHE算法；
 
-    * 报告本代码仓库中的问题.
+* 报告本代码仓库中的问题.
     
 如果您有意为Hi-FHE做贡献，请遵循相关的［开源协议］（http://license.coscl.org.cn/MulanPSL2）
 

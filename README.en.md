@@ -27,6 +27,8 @@ The BGV (Brakerski-Gentry-Vaikuntanathan) scheme is another important leveled fu
 
 ### **Dependency Installation**
 
+Supported Platforms:​​ Kunpeng 920 series CPUs, including models 7260, 5250, 5220, 3210, etc.
+
 1. NTL (Number Theory Library)
    Dependencies：
 
