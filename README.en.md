@@ -1,22 +1,22 @@
 # Hi-FHE
 
-Hi-FHE is a fully homomorphic encryption (FHE) acceleration computing system based on the Kunpeng processor. The project implements classic FHE algorithms such as BFV, BGV, and CKKS on the domestic CPU chip Kunpeng. By integrating advanced acceleration solutions, the system significantly improves the operational efficiency of homomorphic computations. It also fully supports bootstrapping operations for both CKKS and BFV, further enhancing the depth and stability of encrypted computing.
+Hi-FHE is an FHE-accelerated computing system based on the Kunpeng processor. This project implements the classic BFV, BGV, and CKKS fully homomorphic encryption algorithms on the domestic Kunpeng CPU chip. By integrating advanced acceleration schemes, the system significantly improves the operational efficiency of homomorphic operations and fully supports bootstrapping for both CKKS and BFV schemes.
 
 ### Fully Homomorphic Encryption (FHE)
 
-Fully Homomorphic Encryption (FHE) is a cryptographic technique that enables arbitrary computations to be directly performed on encrypted data, with the results being decrypted to match those obtained from computations on plaintext. The core value lies in achieving "data usability without visibility"—users can outsource data processing to third parties without the need to trust them, making it particularly suitable for privacy-sensitive scenarios such as cloud computing, medical data sharing, and financial risk control.
+Fully Homomorphic Encryption (FHE) is a cryptographic technique that allows arbitrary computations to be performed directly on encrypted data. The decrypted result is identical to the result of performing the same computation on the plaintext. Its core value lies in achieving "data usability without visibility" – enabling users to outsource data processing without needing to trust a third party. This is particularly suitable for privacy-sensitive scenarios such as cloud computing, medical data sharing, and financial risk control.
 
-#### CKKS
+#### **CKKS**
 
-CKKS is an approximate computation Fully Homomorphic Encryption (FHE) scheme, proposed by Jung Hee Cheon, André Kim, Minki Hhan, and Jihoon Kim in 2017$^{[1]}$. The main characteristic of the CKKS scheme is its ability to perform approximate computations on floating-point numbers. In the CKKS scheme, plaintexts are treated as complex vectors, which are then transformed into polynomials through encoding techniques before being encrypted. The encrypted data supports homomorphic addition and multiplication operations, and the results, after decryption, are approximately equal to those obtained by performing the same operations directly on the plaintext.
+CKKS (Cheon-Kim-Kim-Song) is a homomorphic encryption scheme that supports approximate arithmetic on real or complex numbers $^{[1]}$. A key advantage of this scheme is its ability to perform approximate homomorphic operations on fixed-point decimal data. In CKKS, plaintext data is encoded into complex vectors and embedded into a polynomial ring via the inverse FFT for encryption. The encrypted data supports homomorphic addition and multiplication. The decrypted result approximates the outcome of the same operations performed on the plaintext, with errors primarily stemming from rounding during encoding and floating-point precision limitations. Therefore, CKKS is widely used in privacy-preserving machine learning, data analysis, and other scenarios requiring numerical computation with tolerance for minor errors.
 
-#### BFV
+#### **BFV**
 
-The BFV scheme is a homomorphic encryption scheme based on ideal lattices $^{[2]}$. Its fundamental principle involves representing data as vectors and encrypting them within a polynomial ring. As a core approach in fully homomorphic encryption, BFV is built upon the Ring-Learning With Errors (RLWE) problem and serves as a key representative of second-generation fully homomorphic encryption schemes.
+BFV (Brakerski/Fan-Vercauteren) is a homomorphic encryption scheme based on the Ring Learning With Errors (Ring-LWE) assumption $^{[2]}$, representing a key implementation among second-generation fully homomorphic encryption schemes. The BFV scheme directly encrypts vectors of integers modulo a modulus, supporting exact homomorphic addition and multiplication on ciphertexts. Unlike CKKS, BFV preserves the properties of exact integer arithmetic, making it suitable for applications requiring precise computation, such as secure multi-party computation, electronic voting, and integer aggregation. The scheme controls noise growth during operations through a noise management mechanism, thereby supporting a limited number of sequential homomorphic multiplications.
 
-#### BGV
+#### **BGV**
 
-The BGV scheme$^{[3]}$ achieves multi-level homomorphic multiplication without bootstrapping through modulus switching and key switching techniques. Building upon the dimension-modulus reduction technique proposed in BV11, the BGV scheme introduces a modulus switching mechanism to dynamically control ciphertext noise growth, while incorporating key switching to enhance system scalability.
+The BGV (Brakerski-Gentry-Vaikuntanathan) scheme is another important leveled fully homomorphic encryption scheme $^{[3]}$ , also based on the Ring-LWE problem. Building upon the BV11 scheme, BGV introduces modulus switching technology, which effectively manages the rapid noise growth during homomorphic multiplication, enabling support for multi-level homomorphic operations.
 
 #### **Technical Details**
 
@@ -26,6 +26,8 @@ The BGV scheme$^{[3]}$ achieves multi-level homomorphic multiplication without b
 
 
 ### **Dependency Installation**
+
+Supported Platforms:​​ Kunpeng 920 series CPUs, including models 7260, 5250, 5220, 3210, etc.
 
 1. NTL (Number Theory Library)
    Dependencies：
@@ -97,8 +99,22 @@ The BGV scheme$^{[3]}$ achieves multi-level homomorphic multiplication without b
 
 
 
-### Developers
+### Call for Contributions
 
-Joint development by Huazhong University of Science and Technology's HustCryptoLab (HUST Cryptography and Intelligent Security Laboratory) and Huawei Computing Product Line's Security Technology Lab. Detailed contributor list:
+We welcome all contributions, including but not limited to:
 
-HustCryptoLab：Peng Xu (Instructor), Zhaojun Lu (Instructor), Wei Wang (Instructor), Yifan Yang, Jian Wu, Huikang Peng, Yanzhe Shen, Xingyu Guo, Qidong Chen, Zhiwei Yao
+* Introducing new computational optimization methods;
+
+* Extending support for new processor instructions;
+
+* Contributing new FHE algorithms;
+
+* Reporting issues in this code repository.
+
+If you are interested in contributing to Hi-FHE, please follow the relevant [Open Source License](http://license.coscl.org.cn/MulanPSL2)
+
+### Acknowledgments
+
+Subject to compliance with the [Open Source License](http://license.coscl.org.cn/MulanPSL2), the distribution of the project code is unrestricted. This project is supported by Huawei Technologies Co., Ltd. The views, opinions, and findings expressed are those of the authors and do not represent the official views or policies of Huawei Technologies Co., Ltd.
+
+We extend our gratitude to the technical teams, researchers, and academic members who have contributed to this project, including but not limited to: Peng Xu, Zhaojun Lu, Wei Wang, Yifan Yang, Jian Wu, Huikang Peng, Yanzhe Shen, Xingyu Guo, Qidong Chen, Zhiwei Yao, Lipeng Wan, Rui Zhang, etc.
