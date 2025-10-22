@@ -6,15 +6,15 @@ Hi-FHE is an FHE-accelerated computing system based on the Kunpeng processor. Th
 
 Fully Homomorphic Encryption (FHE) is a cryptographic technique that allows arbitrary computations to be performed directly on encrypted data. The decrypted result is identical to the result of performing the same computation on the plaintext. Its core value lies in achieving "data usability without visibility" – enabling users to outsource data processing without needing to trust a third party. This is particularly suitable for privacy-sensitive scenarios such as cloud computing, medical data sharing, and financial risk control.
 
-#### CKKS
+#### **CKKS**
 
 CKKS (Cheon-Kim-Kim-Song) is a homomorphic encryption scheme that supports approximate arithmetic on real or complex numbers $^{[1]}$. A key advantage of this scheme is its ability to perform approximate homomorphic operations on fixed-point decimal data. In CKKS, plaintext data is encoded into complex vectors and embedded into a polynomial ring via the inverse FFT for encryption. The encrypted data supports homomorphic addition and multiplication. The decrypted result approximates the outcome of the same operations performed on the plaintext, with errors primarily stemming from rounding during encoding and floating-point precision limitations. Therefore, CKKS is widely used in privacy-preserving machine learning, data analysis, and other scenarios requiring numerical computation with tolerance for minor errors.
 
-#### BFV
+#### **BFV**
 
 BFV (Brakerski/Fan-Vercauteren) is a homomorphic encryption scheme based on the Ring Learning With Errors (Ring-LWE) assumption $^{[2]}$, representing a key implementation among second-generation fully homomorphic encryption schemes. The BFV scheme directly encrypts vectors of integers modulo a modulus, supporting exact homomorphic addition and multiplication on ciphertexts. Unlike CKKS, BFV preserves the properties of exact integer arithmetic, making it suitable for applications requiring precise computation, such as secure multi-party computation, electronic voting, and integer aggregation. The scheme controls noise growth during operations through a noise management mechanism, thereby supporting a limited number of sequential homomorphic multiplications.
 
-#### BGV
+#### **BGV**
 
 The BGV (Brakerski-Gentry-Vaikuntanathan) scheme is another important leveled fully homomorphic encryption scheme $^{[3]}$ , also based on the Ring-LWE problem. Building upon the BV11 scheme, BGV introduces modulus switching technology, which effectively manages the rapid noise growth during homomorphic multiplication, enabling support for multi-level homomorphic operations.
 
