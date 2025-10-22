@@ -99,8 +99,22 @@ Supported Platforms:​​ Kunpeng 920 series CPUs, including models 7260, 5250,
 
 
 
-### Developers
+### Call for Contributions
 
-Joint development by Huazhong University of Science and Technology's HustCryptoLab (HUST Cryptography and Intelligent Security Laboratory) and Huawei Computing Product Line's Security Technology Lab. Detailed contributor list:
+We welcome all contributions, including but not limited to:
 
-HustCryptoLab：Peng Xu (Instructor), Zhaojun Lu (Instructor), Wei Wang (Instructor), Yifan Yang, Jian Wu, Huikang Peng, Yanzhe Shen, Xingyu Guo, Qidong Chen, Zhiwei Yao
+* Introducing new computational optimization methods;
+
+* Extending support for new processor instructions;
+
+* Contributing new FHE algorithms;
+
+* Reporting issues in this code repository.
+
+If you are interested in contributing to Hi-FHE, please follow the relevant [Open Source License](http://license.coscl.org.cn/MulanPSL2)
+
+### Acknowledgments
+
+Subject to compliance with the [Open Source License](http://license.coscl.org.cn/MulanPSL2), the distribution of the project code is unrestricted. This project is supported by Huawei Technologies Co., Ltd. The views, opinions, and findings expressed are those of the authors and do not represent the official views or policies of Huawei Technologies Co., Ltd.
+
+We extend our gratitude to the technical teams, researchers, and academic members who have contributed to this project, including but not limited to: Peng Xu, Zhaojun Lu, Wei Wang, Yifan Yang, Jian Wu, Huikang Peng, Yanzhe Shen, Xingyu Guo, Qidong Chen, Zhiwei Yao, Lipeng Wan, Rui Zhang, etc.
