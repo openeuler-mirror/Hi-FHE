@@ -1,0 +1,31 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 331K of event 'cycles'
+# Event count (approx.): 214600945450
+#
+# Overhead  Command  Shared Object          Symbol
+# ........  .......  .....................  ..................................................................
+#
+    16.23%  CKKS     CKKS                   [.] Context::GetPrimes
+    13.87%  CKKS     CKKS                   [.] Context::BaseConvertPQ2T
+    12.92%  CKKS     CKKS                   [.] Context::TiNTTAndEqual
+    10.21%  CKKS     CKKS                   [.] Context::QiINTTAndEqual
+     8.32%  CKKS     CKKS                   [.] Context::QiNTTAndEqual
+     2.83%  CKKS     CKKS                   [.] Scheme::AddLeftRotKey
+     2.43%  CKKS     CKKS                   [.] Scheme::ExternalProduct
+     2.31%  CKKS     CKKS                   [.] Scheme::AddMultKey
+     2.02%  CKKS     CKKS                   [.] Context::TiINTTAndEqual
+     1.86%  CKKS     CKKS                   [.] MulModShoup
+     1.78%  CKKS     CKKS                   [.] Context::SampleUniform
+     1.57%  CKKS     CKKS                   [.] EncodingMatrix::InnerProduct
+     1.34%  CKKS     CKKS                   [.] Context::BaseConvertT2PQl
+     1.20%  CKKS     CKKS                   [.] MulModBarrett
+     1.11%  CKKS     [kernel.kallsyms]      [k] clear_page
+
+
+#
+# (Tip: If you prefer Intel style assembly, try: perf annotate -M intel)
+#

@@ -1,0 +1,41 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 101K of event 'cycles:u'
+# Event count (approx.): 63820747786
+#
+# Overhead  Command  Shared Object          Symbol
+# ........  .......  .....................  ..................................................................
+#
+    22.03%  boot     boot                   [.] Context::TiNTTAndEqual
+    18.51%  boot     boot                   [.] Context::BaseConvertPQ2T
+     9.08%  boot     boot                   [.] Context::QiINTTAndEqual
+     7.86%  boot     boot                   [.] Context::QiNTTAndEqual
+     6.36%  boot     boot                   [.] Scheme::AddLeftRotKey
+     4.35%  boot     boot                   [.] EncodingMatrix::InnerProduct
+     3.22%  boot     boot                   [.] Context::TiINTTAndEqual
+     2.56%  boot     boot                   [.] Context::BaseConvertT2PQl
+     1.82%  boot     boot                   [.] Context::SampleUniform
+     1.74%  boot     boot                   [.] Scheme::ExternalProduct
+     1.59%  boot     boot                   [.] MulModShoup
+     1.42%  boot     boot                   [.] MulModBarrett
+     1.35%  boot     libc.so.6              [.] 0x000000000009beb8
+     1.31%  boot     libc.so.6              [.] 0x000000000009bec8
+     1.29%  boot     boot                   [.] Context::PiINTTAndEqual
+     1.28%  boot     libc.so.6              [.] 0x000000000009bec0
+     1.08%  boot     libc.so.6              [.] 0x000000000009beb0
+
+
+# Samples: 0  of event 'dummy:HG'
+# Event count (approx.): 0
+#
+# Overhead  Command  Shared Object  Symbol
+# ........  .......  .............  ......
+#
+
+
+#
+# (Tip: To count events in every 1000 msec: perf stat -I 1000)
+#

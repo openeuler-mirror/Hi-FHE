@@ -1,0 +1,77 @@
+--- a/bootstrapping/bootstrapping.cpp
++++ b/bootstrapping/bootstrapping.cpp
+@@ -1040 +1040 @@
+-    double smaller = 0.00195313;
++    double smaller = context.N == 65536 ? 1.0 / 32.0 : 0.00195313;
+@@ -1094 +1094 @@
+-    double bigger = 512;
++    double bigger = context.N == 65536 ? 32 : 512;
+--- a/bootstrapping/homomorphic_encoding.cpp
++++ b/bootstrapping/homomorphic_encoding.cpp
+@@ -642,0 +643,4 @@
++                        if (flagRem == 0 && s == 0) {
++                            // No partial stage exists to apply the sparse EvalMod normalization.
++                            for (auto &value : coeff[s][g * i + j]) value /= 28.0;
++                        }
+@@ -811,0 +816 @@
++    delete[] ctax;
+@@ -849,0 +855 @@
++    delete[] ctax; delete[] ctbx;
+@@ -928,0 +935 @@
++    delete[] ax;
+@@ -1357 +1364 @@
+-
++    delete[] result.ax; delete[] result.bx;
+@@ -1381,0 +1389 @@
++    delete[] pt.mx;
+@@ -1467,0 +1476 @@
++                delete[] fastRotation[j].ax; delete[] fastRotation[j].bx;
+@@ -1483,0 +1493 @@
++                    delete[] tmp.ax; delete[] tmp.bx;
+@@ -1487,0 +1498 @@
++                delete[] outer.ax; delete[] outer.bx;
+@@ -1495,0 +1507 @@
++                    delete[] tmp.ax; // tmp.bx aliases inner.bx
+@@ -1497,0 +1510,2 @@
++                    delete[] tmp.ax; delete[] tmp.bx;
++                    for (auto ptr : innerDigits) delete[] ptr;
+@@ -1502 +1516,6 @@
+-        }
++            delete[] inner.ax; delete[] inner.bx;
++        }
++        for (auto &part : fastRotation) { delete[] part.ax; delete[] part.bx; }
++        for (auto ptr : digits) delete[] ptr;
++        delete[] first;
++        delete[] result.ax; delete[] result.bx;
+@@ -1503,0 +1523 @@
++        delete[] outer.ax; delete[] outer.bx;
+@@ -1534,0 +1555 @@
++                delete[] outer.ax; delete[] outer.bx;
+@@ -1636,0 +1658 @@
++                delete[] fastRotation[j].ax; delete[] fastRotation[j].bx;
+@@ -1652,0 +1675 @@
++                    delete[] tmp.ax; delete[] tmp.bx;
+@@ -1656,0 +1680 @@
++                delete[] outer.ax; delete[] outer.bx;
+@@ -1664,0 +1689 @@
++                    delete[] tmp.ax; // tmp.bx aliases inner.bx
+@@ -1666,0 +1692,2 @@
++                    delete[] tmp.ax; delete[] tmp.bx;
++                    for (auto ptr : innerDigits) delete[] ptr;
+@@ -1671 +1698,6 @@
+-        }
++            delete[] inner.ax; delete[] inner.bx;
++        }
++        for (auto &part : fastRotation) { delete[] part.ax; delete[] part.bx; }
++        for (auto ptr : digits) delete[] ptr;
++        delete[] first;
++        delete[] result.ax; delete[] result.bx;
+@@ -1672,0 +1705 @@
++        delete[] outer.ax; delete[] outer.bx;
+@@ -1704,0 +1738 @@
++                delete[] outer.ax; delete[] outer.bx;
+@@ -1712,0 +1747 @@
++                    delete[] tmp.ax; // tmp.bx aliases inner.bx
+@@ -1714,0 +1750,2 @@
++                    delete[] tmp.ax; delete[] tmp.bx;
++                    for (auto ptr : innerDigits) delete[] ptr;

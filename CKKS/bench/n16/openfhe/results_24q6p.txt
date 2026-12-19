@@ -1,0 +1,65 @@
+# OpenFHE 1.0.4 N=65536 (32768 Full-Slot, 24Q + 6P) CKKS Bootstrapping Benchmark Result
+# Platform : Kunpeng 920 (aarch64), openEuler 22.03 (Linux 5.10.0 aarch64)
+# Compiler : GCC 11.2.0 (-O3 -std=c++17 -DMATHBACKEND=4 -fopenmp, NATIVEINT=64)
+# Execution: OMP_NUM_THREADS=1, OMP_PROC_BIND=true, pinned to single core (CPU 48)
+
+[CONFIGURATION]
+OpenFHE_Version       = 1.0.4
+RingDimension_N       = 65536
+CyclotomicOrder_M     = 131072
+Slots                 = 32768
+InputSignal           = real (i % 10) / 10.0 for i in [0, 32768)
+ScalingTechnique      = FIXEDMANUAL
+FirstModSize_bits     = 54 (Q[0] = 18014398506729473)
+ScalingModSize_bits   = 53
+SecretKeyDist         = SPARSE_TERNARY (h = 64)
+KeySwitchTechnique    = HYBRID (numLargeDigits = 4)
+Actual_sizeQ_L        = 24 (MultiplicativeDepth = 23, sum_log2_Q = 1273.00 bits)
+Actual_sizeP_K        = 6  (6 x 60-bit special moduli, sum_log2_P = 360.00 bits)
+Total_log2_QP         = 1633.00 bits (passes HEStd_128_classic)
+LevelBudget           = {3, 3} (bsgsDim = {0, 0})
+
+[OFFLINE_PHASES_EXCLUDED]
+GenCryptoContext_ms                         = 469.156
+EvalBootstrapSetup_ms                       = 22443.001
+KeyGen_EvalMultKeyGen_EvalBootstrapKeyGen_ms = 77814.770
+
+[ONLINE_EVALBOOTSTRAP_TIMING]
+Warmup_ms             = 68621.912
+Timed_Run_1_ms        = 68538.619
+Timed_Run_2_ms        = 68438.507
+Timed_Run_3_ms        = 68475.639
+Timed_Mean_ms         = 68484.255
+Timed_Median_ms       = 68475.639
+Timed_Min_ms          = 68438.507
+Timed_Max_ms          = 68538.619
+Timed_StdDev_ms       = 41.322
+
+[LEVELS_AND_ACCURACY_32768_SLOTS]
+Input_Remaining_Q     = 2 / 24 (Q[0..1], level = 22, NoiseScaleDeg = 1, scale = 9.007199e+15)
+Output_Remaining_Q    = 10 / 24 (Q[0..9], level = 14, NoiseScaleDeg = 2, scale = 8.112964e+31; equivalent to 9 / 24 after 1 ModReduce to NoiseScaleDeg = 1)
+Max_Complex_Error     = 5.48361904e-03 (at slot 9056, -log2 = 7.51 bits)
+Max_Abs_Real_Error    = 5.48361904e-03
+Max_Abs_Imag_Error    = 0.00000000e+00
+Complex_RMSE          = 1.18105662e-03 (-log2 = 9.73 bits)
+Real_Only_RMSE        = 1.18105662e-03
+
+[MEMORY_RSS]
+After_GenCryptoContext_VmHWM_kB    = 72876    (0.07 GiB)
+After_EvalBootstrapSetup_VmHWM_kB  = 4722316  (4.50 GiB)
+After_EvalBootstrapKeyGen_VmHWM_kB = 11534784 (11.00 GiB)
+After_Warmup_VmHWM_kB              = 12248436 (11.68 GiB)
+Peak_RSS_VmHWM_kB                  = 12258676 (11971.36 MiB / 11.69 GiB)
+Steady_VmRSS_During_Runs_kB        = 11534964 (11.00 GiB)
+
+[SAMPLE_SLOTS_0_TO_9]
+slot[0] ref=0.000000 | got=(-0.0000312640, 0.0000000000)
+slot[1] ref=0.100000 | got=( 0.0982611779, 0.0000000000)
+slot[2] ref=0.200000 | got=( 0.1983506154, 0.0000000000)
+slot[3] ref=0.300000 | got=( 0.3017758640, 0.0000000000)
+slot[4] ref=0.400000 | got=( 0.4004355664, 0.0000000000)
+slot[5] ref=0.500000 | got=( 0.4991909851, 0.0000000000)
+slot[6] ref=0.600000 | got=( 0.5997965073, 0.0000000000)
+slot[7] ref=0.700000 | got=( 0.6986618628, 0.0000000000)
+slot[8] ref=0.800000 | got=( 0.8012584529, 0.0000000000)
+slot[9] ref=0.900000 | got=( 0.8989860198, 0.0000000000)

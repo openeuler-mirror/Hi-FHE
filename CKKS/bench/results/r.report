@@ -1,0 +1,41 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 23K of event 'cycles:u'
+# Event count (approx.): 14331677168
+#
+# Overhead  Command  Shared Object          Symbol
+# ........  .......  .....................  ..................................................................
+#
+    19.35%  boot     boot                   [.] EncodingMatrix::InnerProduct
+    14.58%  boot     boot                   [.] Context::TiINTTAndEqual
+    11.67%  boot     boot                   [.] Context::QiNTTAndEqual
+    11.11%  boot     boot                   [.] Context::BaseConvertT2PQl
+     7.60%  boot     boot                   [.] Scheme::ExternalProduct
+     3.81%  boot     boot                   [.] MulModBarrett
+     2.67%  boot     boot                   [.] MulModBarrettNeon
+     2.48%  boot     boot                   [.] Context::QiMul
+     2.40%  boot     boot                   [.] Context::SlicesBaseConvertQl2T
+     2.24%  boot     boot                   [.] MulModShoup
+     1.86%  boot     boot                   [.] Ciphertext::operator=
+     1.86%  boot     boot                   [.] Scheme::MultAndEqual
+     1.73%  boot     boot                   [.] Context::TiNTTAndEqual
+     1.67%  boot     boot                   [.] Context::QiINTTAndEqual
+     1.44%  boot     boot                   [.] Context::TSubAndEqual
+     1.20%  boot     boot                   [.] Context::BaseConvertPQl2Ql
+     1.18%  boot     boot                   [.] Context::BaseConvertPQl2Ql
+
+
+# Samples: 0  of event 'dummy:HG'
+# Event count (approx.): 0
+#
+# Overhead  Command  Shared Object  Symbol
+# ........  .......  .............  ......
+#
+
+
+#
+# (Tip: To see list of saved events and attributes: perf evlist -v)
+#

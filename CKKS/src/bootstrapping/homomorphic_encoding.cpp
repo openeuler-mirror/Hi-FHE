@@ -941,7 +941,7 @@ vector<uint64_t *> EncodingMatrix::EvalFastRotationPrecompute(Ciphertext &cipher
  * 
  * @return 返回计算后的内积结果。
  */
-uint64_t *EncodingMatrix::InnerProduct(int levelQ, vector<uint64_t *> aPolyTs, vector<vector<vector<uint64_t>>> key)
+uint64_t *EncodingMatrix::InnerProduct(int levelQ, const vector<uint64_t *> &aPolyTs, const vector<vector<vector<uint64_t>>> &key)
 {
     int k = scheme.context.K;
     int blockLen = ceil((levelQ + k) / (float(scheme.context.gamma)));
@@ -1093,8 +1093,7 @@ void EncodingMatrix::EvalFastRotationExt(Ciphertext &result, Ciphertext &cipher,
     uint64_t N = scheme.context.N;
     int K = scheme.context.K;
     int logN = scheme.context.logN;
-    scheme.AddLeftRotKey(secretKey, index);
-    SwitchKey switchKey = scheme.leftRotKeyMap.at(index);
+    const SwitchKey &switchKey = scheme.GetOrCreateLeftRotKey(secretKey, index);
     uint64_t *bx = new uint64_t[(cipher.l + K) * N]();
     if (addFirst) {
         std::copy(cipher.bx, cipher.bx + cipher.l * N, bx + K * N);
@@ -1103,10 +1102,8 @@ void EncodingMatrix::EvalFastRotationExt(Ciphertext &result, Ciphertext &cipher,
     }
     result.ax = new uint64_t[(cipher.l + K) * N]();
     result.bx = new uint64_t[(cipher.l + K) * N]();
-    uint64_t *axRotate = new uint64_t[(cipher.l + K) << logN]();
-    uint64_t *bxRotate = new uint64_t[(cipher.l + K) << logN]();
-    axRotate = InnerProduct(cipher.l, digits, switchKey.rax);
-    bxRotate = InnerProduct(cipher.l, digits, switchKey.rbx);
+    uint64_t *axRotate = InnerProduct(cipher.l, digits, switchKey.rax);
+    uint64_t *bxRotate = InnerProduct(cipher.l, digits, switchKey.rbx);
     NTTAndEqual(axRotate, cipher.l, K);
     NTTAndEqual(bxRotate, cipher.l, K);
     AddAndEqual(bxRotate, bx, cipher.l, K);

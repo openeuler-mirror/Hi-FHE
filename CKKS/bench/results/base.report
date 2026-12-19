@@ -1,0 +1,31 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 348K of event 'cycles'
+# Event count (approx.): 225587004042
+#
+# Overhead  Command  Shared Object          Symbol
+# ........  .......  .....................  ..................................................................
+#
+    17.03%  CKKS     CKKS                   [.] Context::TiNTTAndEqual
+    15.44%  CKKS     CKKS                   [.] Context::GetPrimes
+    13.19%  CKKS     CKKS                   [.] Context::BaseConvertPQ2T
+     9.76%  CKKS     CKKS                   [.] Context::QiINTTAndEqual
+     7.92%  CKKS     CKKS                   [.] Context::QiNTTAndEqual
+     2.66%  CKKS     CKKS                   [.] Scheme::AddLeftRotKey
+     2.29%  CKKS     CKKS                   [.] Scheme::ExternalProduct
+     2.22%  CKKS     CKKS                   [.] Scheme::AddMultKey
+     1.96%  CKKS     CKKS                   [.] Context::TiINTTAndEqual
+     1.88%  CKKS     CKKS                   [.] MulModShoup
+     1.67%  CKKS     CKKS                   [.] Context::SampleUniform
+     1.49%  CKKS     CKKS                   [.] EncodingMatrix::InnerProduct
+     1.29%  CKKS     CKKS                   [.] Context::BaseConvertT2PQl
+     1.15%  CKKS     CKKS                   [.] MulModBarrett
+     1.02%  CKKS     [kernel.kallsyms]      [k] clear_page
+
+
+#
+# (Tip: Use parent filter to see specific call path: perf report -p <regex>)
+#
