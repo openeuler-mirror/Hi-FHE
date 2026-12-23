@@ -1,5 +1,7 @@
 # Hi-FHE N16 满槽自举实验
 
+[V2 分段计时与同密钥校验](V2.md) · [20Q 单核基础算子](#20q-单核基础算子)
+
 在 Linux AArch64 上从仓库根目录运行。需 Python 3.8+、GNU patch、支持 C++17 和 OpenMP 的 GCC、NTL、GMP 和 taskset。构建目录必须尚不存在。两次测试串行执行，建议预留至少 45 GiB 可用内存，按机器情况调整核号。
 
 ```bash
@@ -13,6 +15,26 @@ taskset -c 16 "$out/expanded/n16" | tee "$out/expanded.txt"
 ```
 
 单独执行 `python3 CKKS/bench/n16/hi/build.py` 可仅检查参数。构建时脚本复制当前 `CKKS/src` 到两个独立目录，在副本内替换 N16 模数并应用补丁，按 `measured.sha256` 核验三个改动文件。V1 默认构建和源码保持原样。
+
+## 20Q 单核基础算子
+
+从仓库根目录用 Bash 执行。若已有 `v2.py --baseline` 构建目录，将 `old` 指向该目录并跳过构建。链接时排除含自举入口的 `v2_main.o`。
+
+```bash
+set -eo pipefail
+bench=CKKS/bench/n16/hi
+old=$(mktemp -d)/old
+python3 -B "$bench/v2.py" --baseline "$old"
+objects=()
+for obj in "$old"/*.o; do
+    if [[ ${obj##*/} != v2_main.o ]]; then objects+=("$obj"); fi
+done
+c++ -O3 -std=c++17 -fopenmp -I"$old/src" -I"$old/src/bootstrapping" \
+    "$bench/v2_ops.cpp" "${objects[@]}" -L/usr/local/lib -lntl -lgmpxx -lgmp -o "$old/v2_ops"
+OMP_NUM_THREADS=1 numactl --interleave=0,1 taskset -c 16 "$old/v2_ops" | tee "$old/v2_ops.log"
+```
+
+使用 24Q6P T14 上下文直接加密到 20Q。平方含重线性化，再重缩放一次至 19Q。左旋一槽预先生成密钥，分别计时返回副本和原地更新，两者均保留 20Q。各项预热一次、正式三次，报告中位数。解密在计时外，误差按全槽实部统计，另列反向旋转误差供核对方向。
 
 ## 配置和实现
 

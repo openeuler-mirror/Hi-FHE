@@ -1,0 +1,6 @@
+[INFO] OpenFHE 1.0.4 | omp_threads=1 | Q/P=24Q/6P | in_Q=2 | instrumentation=none | VmRSS_before_cold=11.0004 GiB | VmHWM_before_warmup=11.0004 GiB
+[ROUND] kind=cold round=0 time_ms=77408.608 time_s=77.408608 out_Q=10 out_level=14 out_deg=2 max_err=4.748500e-03 rmse=1.190530e-03 rss_kib=11535024 rss_gib=11.0007 hwm_kib=12248496 hwm_gib=11.6811
+[ROUND] kind=warm round=1 time_ms=77701.097 time_s=77.701097 out_Q=10 out_level=14 out_deg=2 max_err=5.116042e-03 rmse=1.190277e-03 rss_kib=11535076 rss_gib=11.0007 hwm_kib=12248532 hwm_gib=11.6811
+[ROUND] kind=warm round=2 time_ms=77482.949 time_s=77.482949 out_Q=10 out_level=14 out_deg=2 max_err=4.797774e-03 rmse=1.191807e-03 rss_kib=11535076 rss_gib=11.0007 hwm_kib=12248532 hwm_gib=11.6811
+[ROUND] kind=warm round=3 time_ms=77454.034 time_s=77.454034 out_Q=10 out_level=14 out_deg=2 max_err=5.281100e-03 rmse=1.194267e-03 rss_kib=11535076 rss_gib=11.0007 hwm_kib=12248532 hwm_gib=11.6811
+[SUMMARY] cold_s=77.408608 warm_s=77.701097,77.482949,77.454034 warm_median_s=77.482949 warm_mean_s=77.546027 warm_min_s=77.454034 warm_max_s=77.701097 warm_median_ms=77482.949 warm_mean_ms=77546.027 final_rss_kib=11535076 peak_rss_kib=12248532 peak_rss_gib=11.6811
