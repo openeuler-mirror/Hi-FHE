@@ -1,0 +1,4 @@
+PASS logN=15 L=15 T=5
+PASS logN=12 L=28 T=8
+PASS logN=15 L=28 T=8
+PASS logN=15 L=18 T=8

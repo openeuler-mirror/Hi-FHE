@@ -1,0 +1,34 @@
+--- a/bootstrapping/homomorphic_encoding.cpp
++++ b/bootstrapping/homomorphic_encoding.cpp
+@@ -4,0 +5 @@
++#include "expanded.inc"
+@@ -34,0 +36 @@
++    prepareT(*this);
+@@ -1472,0 +1475,5 @@
++        vector<Ciphertext> innerT;
++        if (useT) {
++            innerT=accumulateT(*this,result,digits,rot_in[s],A[s],b,g);
++        } else {
++
+@@ -1481,0 +1489 @@
++        }
+@@ -1486,0 +1495,3 @@
++            if (useT) {
++                inner=std::move(innerT[i]);
++            } else {
+@@ -1494,0 +1506 @@
++            }
+@@ -1654,0 +1667,5 @@
++        vector<Ciphertext> innerT;
++        if (useT) {
++            innerT=accumulateT(*this,result,digits,rot_in[s],A[s],b,g);
++        } else {
++
+@@ -1663,0 +1681 @@
++        }
+@@ -1668,0 +1687,3 @@
++            if (useT) {
++                inner=std::move(innerT[i]);
++            } else {
+@@ -1676,0 +1698 @@
++            }

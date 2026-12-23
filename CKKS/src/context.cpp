@@ -1432,72 +1432,63 @@ void Context::PiNTTAndEqual(uint64_t *a, long index)
  */
 void Context::TiNTTAndEqual(uint64_t *a, long index)
 {
-    long t = N;
-    long logt1 = logN;
-    uint64_t ti = tVec[index];
-    int gap = N / 8;
-    for (long m = 1; m < gap; m <<= 1) {
-        t >>= 1;
-        for (long i = 0; i < m; i++) {
-            long j1 = i << logt1;
-            long j2 = j1 + t;
-            uint64_t W = tRootPows[index][m + i];
-            uint64_t wShoup = tRootPowsShoup[index][m + i];
-            uint64x2_t q2 = vdupq_n_u64(ti);
-            for (long j = j1; j < j2; j += 4) {
-                uint128_t vMul[4];
-                uint64_t hi[4];
-                uint64_t V[4];
-                for (int k = 0; k < 4; k++) {
-                    vMul[k] = static_cast<uint128_t>(a[j + t + k]) * wShoup;
-                    hi[k] = vMul[k] >> 64;
-                    V[k] = a[j + t + k] * W - hi[k] * ti;
-                    if (V[k] >= ti) {
-                        V[k] -= ti;
+    const uint64_t q = tVec[index];
+    const uint64_t *roots = tRootPows[index];
+    const uint64_t *shoup = tRootPowsShoup[index];
+    // The T primes are 60 bits. Lazy butterflies need room for [0, 4q).
+    if (q > UINT64_MAX / 4) {
+        throw std::domain_error("T modulus too large for lazy NTT");
+    }
+    const uint64_t twice = 2 * q;
+    const auto stage = [&](long stride) {
+        const long groups = N / (2 * stride);
+        for (long i = 0; i < groups; ++i) {
+            const uint64_t w = roots[groups + i];
+            const uint64_t ws = shoup[groups + i];
+            uint64_t *block = a + 2 * stride * i;
+            if (stride >= 4) {
+                const uint64x2_t bound = vdupq_n_u64(twice);
+                for (long j = 0; j < stride; j += 4) {
+                    uint64_t products[4];
+                    for (int k = 0; k < 4; ++k) {
+                        const uint64_t y = block[j + stride + k];
+                        const uint64_t hi = (static_cast<uint128_t>(y) * ws) >> 64;
+                        products[k] = y * w - hi * q;
+                    }
+                    for (int k = 0; k < 4; k += 2) {
+                        const auto x = vld1q_u64(block + j + k);
+                        const auto u = vsubq_u64(x, vandq_u64(vcgeq_u64(x, bound), bound));
+                        const auto v = vld1q_u64(products + k);
+                        vst1q_u64(block + j + k, vaddq_u64(u, v));
+                        vst1q_u64(block + j + k + stride, vaddq_u64(u, vsubq_u64(bound, v)));
                     }
                 }
-                uint64x2_t vVec1 = vcombine_u64(vdup_n_u64(V[0]), vdup_n_u64(V[1]));
-                uint64x2_t vVec2 = vcombine_u64(vdup_n_u64(V[2]), vdup_n_u64(V[3]));
-                for (int k = 0; k < 2; k++) {
-                    uint64x2_t ajtVec = vld1q_u64(&a[j + t + 2 * k]);
-                    uint64x2_t ajVec = vld1q_u64(&a[j + 2 * k]);
-                    uint64x2_t ajPlusQMinusV = vsubq_u64(vaddq_u64(ajVec, q2), k == 0 ? vVec1 : vVec2);
-                    uint64x2_t lessMask = vcltq_u64(ajVec, k == 0 ? vVec1 : vVec2);
-                    uint64x2_t ajtNew = vbslq_u64(lessMask, ajPlusQMinusV, vsubq_u64(ajVec, k == 0 ? vVec1 : vVec2));
-                    vst1q_u64(&a[j + t + 2 * k], ajtNew);
-
-                    ajVec = vaddq_u64(ajVec, k == 0 ? vVec1 : vVec2);
-                    uint64x2_t gtMask = vcgeq_u64(ajVec, q2);
-                    ajVec = vbslq_u64(gtMask, vsubq_u64(ajVec, q2), ajVec);
-                    vst1q_u64(&a[j + 2 * k], ajVec);
-                }
+                continue;
+            }
+            for (long j = 0; j < stride; ++j) {
+                const uint64_t x = block[j];
+                const uint64_t u = x >= twice ? x - twice : x;
+                const uint64_t y = block[j + stride];
+                // ws = floor(w * 2^64 / q), so the Shoup remainder is below 2q.
+                const uint64_t hi = (static_cast<uint128_t>(y) * ws) >> 64;
+                const uint64_t v = y * w - hi * q;
+                block[j] = u + v;
+                block[j + stride] = u + twice - v;
             }
         }
-        logt1 -= 1;
+    };
+    for (long stride = N / 2; stride > 4; stride >>= 1) {
+        stage(stride);
     }
+    // Constant strides let the compiler unroll the shortest butterflies.
+    if (N >= 8) stage(4);
+    if (N >= 4) stage(2);
+    if (N >= 2) stage(1);
 
-    for (long m = gap; m < N; m <<= 1) {
-        t >>= 1;
-        for (long i = 0; i < m; i++) {
-            long j1 = i << logt1;
-            long j2 = j1 + t;
-            uint64_t W = tRootPows[index][m + i];
-            uint64_t wShoup = tRootPowsShoup[index][m + i];
-            for (long j = j1; j < j2; j++) {
-                uint128_t v_w_mul = static_cast<uint128_t>(a[j + t]) * wShoup;
-                uint64_t hi = v_w_mul >> 64;
-                uint64_t V = a[j + t] * W - hi * ti;
-                if (V >= ti) {
-                    V -= ti;
-                }
-                a[j + t] = a[j] < V ? a[j] + ti - V : a[j] - V;
-                a[j] += V;
-                if (a[j] >= ti) {
-                    a[j] -= ti;
-                }
-            }
-        }
-        logt1 -= 1;
+    for (long i = 0; i < N; ++i) {
+        uint64_t x = a[i];
+        if (x >= twice) x -= twice;
+        a[i] = x >= q ? x - q : x;
     }
 }
 

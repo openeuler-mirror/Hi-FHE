@@ -120,7 +120,7 @@ public:
 
     void EvalAddExtInPlace(Ciphertext &cipher, Ciphertext &ext);
 
-    uint64_t *InnerProduct(int levelQ, vector<uint64_t *> aPolyTs, vector<vector<vector<uint64_t>>> key); // return to
+    uint64_t *InnerProduct(int levelQ, const vector<uint64_t *> &aPolyTs, const vector<vector<vector<uint64_t>>> &key); // return to
     // PQ
 
     void AddAndEqual(uint64_t *a, uint64_t *b, long l, long k);

@@ -1,7 +1,7 @@
 #include "scheme.h"
 #include "time_utils.h"
 
-Scheme::Scheme(SecretKey &secretKey, Context &context) : context(context)
+Scheme::Scheme(SecretKey &secretKey, Context &context) : keyOwner(&secretKey), context(context)
 {
     TimeUtils timeUtils;
     ex = new uint64_t[context.L << context.logN];
@@ -238,6 +238,28 @@ void Scheme::AddConjKey(SecretKey &secretKey)
  */
 void Scheme::AddLeftRotKey(SecretKey &secretKey, long rot)
 {
+    std::lock_guard<std::mutex> lock(rotationMutex);
+    GenerateLeftRotKey(secretKey, rot);
+}
+
+const SwitchKey &Scheme::GetOrCreateLeftRotKey(SecretKey &secretKey, long rot)
+{
+    std::lock_guard<std::mutex> lock(rotationMutex);
+    if (&secretKey != keyOwner) {
+        throw std::invalid_argument("Rotation key must belong to this scheme");
+    }
+    // std::map insertion preserves references. Keys live for the scheme's lifetime.
+    auto it = leftRotKeyMap.find(rot);
+    if (it != leftRotKeyMap.end()) return it->second;
+    GenerateLeftRotKey(secretKey, rot);
+    return leftRotKeyMap.at(rot);
+}
+
+void Scheme::GenerateLeftRotKey(SecretKey &secretKey, long rot)
+{
+    if (&secretKey != keyOwner) {
+        throw std::invalid_argument("Rotation key must belong to this scheme");
+    }
     vector<vector<vector<uint64_t>>> rax;
     vector<vector<vector<uint64_t>>> rbx;
     vector<vector<uint64_t>> resultax;

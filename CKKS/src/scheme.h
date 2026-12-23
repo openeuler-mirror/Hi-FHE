@@ -2,6 +2,7 @@
 #define CKKS_SRC_SCHEME_H_
 
 #include <map>
+#include <mutex>
 #include <chrono>
 #include <cstring>
 #include <omp.h>
@@ -25,7 +26,12 @@ using namespace std;
 
 class Scheme {
 private:
+    const SecretKey *const keyOwner;
+    std::mutex rotationMutex;
+    void GenerateLeftRotKey(SecretKey &secretKey, long rot);
+
 public:
+    const SwitchKey &GetOrCreateLeftRotKey(SecretKey &secretKey, long rot);
 
     uint64_t ** polyTPools2;
     Key encKey;

@@ -1,0 +1,10 @@
+CreatePk time = 5587 us
+------------------
+
+
+CreateRelinKey time = 231743 us
+------------------
+
+Precompute Finished
+N=4096 slots=2048 levels=2
+online,0,23.92736939,0.277669298509,0.0613549043229,12
