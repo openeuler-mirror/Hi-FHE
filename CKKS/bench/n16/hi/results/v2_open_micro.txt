@@ -1,0 +1,27 @@
+================ OPENFHE 1.0.4 20Q MICRO-BENCH ================
+OpenFHE Version : BASE_OPENFHE_VERSION
+OMP max threads : 1
+RingDim / Slots : 65536 / 32768
+Total Q / P     : 24Q / 6P
+Setup+KeyGen    : 3837.041 ms
+Input ct        : remQ=20 level=4 noiseScaleDeg=1 log2(scale)=53.0000
+
+[Op1: EvalSquare (incl. relin) + ModReduceInPlace]
+  After EvalSquare : remQ=20 polys=2 deg=2
+  After Rescale    : remQ=19 polys=2 deg=1 log2(scale)=53.0000
+  Run 1 : total=856.547 ms (EvalSquare=752.032 ms, Rescale=104.515 ms)
+  Run 2 : total=864.998 ms (EvalSquare=759.621 ms, Rescale=105.378 ms)
+  Run 3 : total=865.571 ms (EvalSquare=760.499 ms, Rescale=105.072 ms)
+  Median Total : 864.998 ms (EvalSquare med=759.621 ms, Rescale med=105.072 ms)
+  Accuracy     : MaxErr=3.481915e-10 | RMSE=1.158142e-10
+
+[Op2: EvalRotate(ct, +1) (left rot 1, regular path, pre-gen key)]
+  After EvalRotate : remQ=20 polys=2 deg=1 log2(scale)=53.0000
+  Run 1 : 735.608 ms
+  Run 2 : 738.025 ms
+  Run 3 : 738.274 ms
+  Median Total : 738.025 ms
+  Accuracy     : MaxErr=1.158378e-10 | RMSE=1.929432e-11
+
+PeakRSS (VmHWM) : 0.5958 GiB
+===============================================================

@@ -71,9 +71,9 @@ def prepare(src, count):
             raise ValueError(f"T{count} source mismatch in {name}")
 
 
-def build(folder, count, driver, jobs):
+def build(folder, count, driver, jobs, prepare_source=prepare):
     src = folder / "src"
-    prepare(src, count)
+    prepare_source(src, count)
     files = sorted(f for f in src.rglob("*.cpp")
                    if f.name not in {"examples.cpp", "test_scheme.cpp"})
     files.append(HERE / driver)

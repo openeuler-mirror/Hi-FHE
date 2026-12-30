@@ -1,0 +1,21 @@
+# openfhe_version=1.0.4 omp_threads=1 ringDim=65536 slots=32768 sizeQ=24 sizeP=6 setup_keygen_ms=3819.799
+# moduli_q 18014398506729473 9007199277678593 9007199236390913 9007199276892161 9007199240060929 9007199276105729 9007199240847361 9007199275057153 9007199242813441 9007199273091073 9007199243993089 9007199272304641 9007199245565953 9007199263260673 9007199247138817 9007199262867457 9007199247400961 9007199261294593 9007199247532033 9007199257362433 9007199249891329 9007199256051713 9007199252119553 9007199255658497
+# moduli_p 1152921504606584833 1152921504598720513 1152921504597016577 1152921504595968001 1152921504592822273 1152921504592429057
+# ct1 remQ=20 level=4 deg=1 log2_scale=53.0000 | ct2 remQ=20 level=4 deg=1 log2_scale=53.0000
+# pre_decrypt ct1 max_c=1.115017e-10 rms_c=1.880024e-11 | ct2 max_c=1.100116e-10 rms_c=1.883331e-11
+hmult_no_rescale,run=-1,ms=769.490,remQ=20,polys=2,deg=2,log2_scale=106.0000,max_c=7.582744e-11,rms_c=1.172664e-11,max_r=7.582744e-11,rms_r=1.172664e-11,rss_kib=519604,hwm_kib=619824
+hmult_no_rescale,run=0,ms=773.486,remQ=20,polys=2,deg=2,log2_scale=106.0000,max_c=8.009744e-11,rms_c=1.169355e-11,max_r=8.009744e-11,rms_r=1.169355e-11,rss_kib=520628,hwm_kib=620088
+hmult_no_rescale,run=1,ms=773.708,remQ=20,polys=2,deg=2,log2_scale=106.0000,max_c=8.467217e-11,rms_c=1.169186e-11,max_r=8.467217e-11,rms_r=1.169186e-11,rss_kib=520116,hwm_kib=620340
+hmult_no_rescale,run=2,ms=772.531,remQ=20,polys=2,deg=2,log2_scale=106.0000,max_c=8.978071e-11,rms_c=1.161409e-11,max_r=8.978071e-11,rms_r=1.161409e-11,rss_kib=520116,hwm_kib=620340
+# summary hmult_no_rescale median_ms=773.486
+hmult_with_rescale,run=-1,total_ms=875.562,hmult_ms=771.035,rescale_ms=104.527,remQ=19,polys=2,deg=1,log2_scale=53.0000,max_c=1.923043e-10,rms_c=5.053412e-11,max_r=1.923043e-10,rms_r=5.053412e-11,rss_kib=519604,hwm_kib=620340
+hmult_with_rescale,run=0,total_ms=874.952,hmult_ms=770.404,rescale_ms=104.548,remQ=19,polys=2,deg=1,log2_scale=53.0000,max_c=1.982109e-10,rms_c=5.051545e-11,max_r=1.982109e-10,rms_r=5.051545e-11,rss_kib=519604,hwm_kib=620340
+hmult_with_rescale,run=1,total_ms=877.936,hmult_ms=773.276,rescale_ms=104.660,remQ=19,polys=2,deg=1,log2_scale=53.0000,max_c=1.994476e-10,rms_c=5.057959e-11,max_r=1.994476e-10,rms_r=5.057959e-11,rss_kib=519604,hwm_kib=620340
+hmult_with_rescale,run=2,total_ms=876.224,hmult_ms=771.764,rescale_ms=104.460,remQ=19,polys=2,deg=1,log2_scale=53.0000,max_c=1.925676e-10,rms_c=5.060916e-11,max_r=1.925676e-10,rms_r=5.060916e-11,rss_kib=519604,hwm_kib=620340
+# summary hmult_with_rescale total_median_ms=876.224 hmult_median_ms=771.764 rescale_median_ms=104.548
+hrot1,run=-1,ms=728.910,remQ=20,polys=2,deg=1,log2_scale=53.0000,max_c=1.185614e-10,rms_c=1.885977e-11,max_r=1.185614e-10,rms_r=1.885977e-11,alt_right_max_r=0.8,rss_kib=471988,hwm_kib=620340
+hrot1,run=0,ms=727.433,remQ=20,polys=2,deg=1,log2_scale=53.0000,max_c=1.148376e-10,rms_c=1.887931e-11,max_r=1.148376e-10,rms_r=1.887931e-11,alt_right_max_r=0.8,rss_kib=471988,hwm_kib=620340
+hrot1,run=1,ms=751.816,remQ=20,polys=2,deg=1,log2_scale=53.0000,max_c=1.089933e-10,rms_c=1.875257e-11,max_r=1.089933e-10,rms_r=1.875257e-11,alt_right_max_r=0.8,rss_kib=471988,hwm_kib=620340
+hrot1,run=2,ms=730.343,remQ=20,polys=2,deg=1,log2_scale=53.0000,max_c=1.057797e-10,rms_c=1.875629e-11,max_r=1.057797e-10,rms_r=1.875629e-11,alt_right_max_r=0.8,rss_kib=471988,hwm_kib=620340
+# summary hrot1 median_ms=730.343
+# final_rss_kib=471988 final_hwm_kib=620340 hwm_gib=0.5916
